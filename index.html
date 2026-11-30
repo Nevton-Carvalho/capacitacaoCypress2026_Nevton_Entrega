@@ -29,8 +29,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div class="nav"><button class="active" data-tab="login" data-cy="tab-login">Login</button><button class="secondary" data-tab="register" data-cy="tab-register">Cadastro de usuário</button></div>
 <div id="login-panel" class="panel"><h2>Acesse sua conta</h2><p class="muted">Entre para consultar o acervo e realizar empréstimos.</p><div id="login-msg" class="notice" role="alert" data-cy="login-message"></div>
 <form id="login-form" novalidate><div class="grid">
-<div class="field full"><label for="login-email">E-mail *</label><input id="login-email" type="email" data-cy="login-email"><span class="err" id="login-email-err"></span></div>
-<div class="field full"><label for="login-password">Senha *</label><input id="login-password" type="password" data-cy="login-password"><span class="err" id="login-password-err"></span></div>
+<div class="field full"><label for="login-email">E-mail *</label><input id="login-email" type="email" data-cy="login-email"><span class="err" id="login-email-err" data-cy="login-email-error"></span></div>
+<div class="field full"><label for="login-password">Senha *</label><input id="login-password" type="password" data-cy="login-password"><span class="err" id="login-password-err" data-cy="login-password-error"></span></div>
 <div class="field full"><label><input type="checkbox" id="remember" data-cy="remember-me"> Manter conectado neste navegador</label></div></div>
 <div class="actions"><button data-cy="login-submit">Entrar</button><button type="button" class="secondary" id="demo" data-cy="fill-demo">Usar usuário de demonstração</button></div></form>
 <p class="hint">Demonstração: <b>qa@biblioteca.com</b> / <b>Cypress123!</b></p></div>
@@ -51,7 +51,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div id="view-dashboard" class="panel"><h2>Visão geral</h2><div class="stats"><div class="stat"><strong id="stat-books" data-cy="stat-books">0</strong>Livros cadastrados</div><div class="stat"><strong id="stat-available" data-cy="stat-available">0</strong>Disponíveis</div><div class="stat"><strong id="stat-loans" data-cy="stat-loans">0</strong>Empréstimos ativos</div></div><p class="notice info">Dica: utilize os atributos <code>data-cy</code> como seletores estáveis nos testes.</p><h3>Empréstimos recentes</h3><div id="recent"></div></div>
 <div id="view-books" class="panel hidden"><h2>Catálogo de livros</h2><div class="grid"><div class="field"><label for="search">Buscar título ou autor</label><input id="search" data-cy="book-search"></div><div class="field"><label for="filter">Disponibilidade</label><select id="filter" data-cy="book-filter"><option value="all">Todos</option><option value="yes">Disponíveis</option><option value="no">Emprestados</option></select></div></div><div id="books-table"></div></div>
 <div id="view-book-form" class="panel hidden"><h2 id="book-heading">Cadastrar livro</h2><div id="book-msg" class="notice" role="alert" data-cy="book-message"></div><form id="book-form" novalidate><input type="hidden" id="book-id"><div class="grid">
-<div class="field"><label for="title">Título *</label><input id="title" data-cy="book-title"><span class="err" id="title-err"></span></div>
+<div class="field"><label for="title">Título *</label><input id="title" data-cy="book-title"><span class="err" id="title-err" data-cy="book-title-error"></span></div>
 <div class="field"><label for="author">Autor(a) *</label><input id="author" data-cy="book-author"><span class="err" id="author-err"></span></div>
 <div class="field"><label for="isbn">ISBN</label><input id="isbn" data-cy="book-isbn"></div>
 <div class="field"><label for="category">Categoria *</label><select id="category" data-cy="book-category"><option value="">Selecione</option><option>Ficção</option><option>Tecnologia</option><option>Negócios</option><option>Educação</option><option>Fantasia</option><option>Romance</option><option>Outro</option></select><span class="err" id="category-err"></span></div>
@@ -61,11 +61,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div class="field full"><label><input type="checkbox" id="featured" data-cy="book-featured"> Destacar no catálogo</label></div></div>
 <div class="actions"><button data-cy="book-save">Salvar livro</button><button type="reset" class="secondary" data-cy="book-reset">Limpar</button><button type="button" id="cancel-edit" class="secondary hidden" data-cy="book-cancel">Cancelar edição</button></div></form></div>
 <div id="view-loans" class="panel hidden"><h2>Realizar empréstimo</h2><div id="loan-msg" class="notice" role="alert" data-cy="loan-message"></div><form id="loan-form" novalidate><div class="grid">
-<div class="field full"><label for="loan-book">Livro *</label><select id="loan-book" data-cy="loan-book"><option value="">Selecione um livro disponível</option></select><span class="err" id="loan-book-err"></span></div>
+<div class="field full"><label for="loan-book">Livro *</label><select id="loan-book" data-cy="loan-book"><option value="">Selecione um livro disponível</option></select><span class="err" id="loan-book-err" data-cy="loan-book-error"></span></div>
 <div class="field"><label for="loan-date">Data do empréstimo *</label><input type="date" id="loan-date" data-cy="loan-date"><span class="err" id="loan-date-err"></span></div>
 <div class="field"><label for="loan-days">Prazo *</label><select id="loan-days" data-cy="loan-days"><option value="7">7 dias</option><option value="14" selected>14 dias</option><option value="21">21 dias</option></select></div>
-<div class="field full"><label><input type="checkbox" id="agreement" data-cy="loan-agreement"> Confirmo a responsabilidade pela conservação e devolução *</label><span class="err" id="agreement-err"></span></div></div>
-<div class="actions"><button data-cy="loan-submit">Confirmar empréstimo</button><button type="reset" class="secondary" data-cy="loan-reset">Limpar</button></div></form><h3>Histórico de empréstimos</h3><div id="loans-table"></div></div>
+<div class="field full"><label><input type="checkbox" id="agreement" data-cy="loan-agreement"> Confirmo a responsabilidade pela conservação e devolução *</label><span class="err" id="agreement-err" data-cy="loan-agreement-error"></span></div></div>
+<div class="actions"><button data-cy="loan-submit">Confirmar empréstimo</button><button type="reset" class="secondary" data-cy="loan-reset">Limpar</button></div></form><h3 data-cy="loans-history-heading">Histórico de empréstimos</h3><div id="loans-table"></div></div>
 </section></main><footer>Biblioteca QA • Aplicação didática sem backend • Dados salvos localmente no navegador.</footer>
 <script>
 (()=>{'use strict';

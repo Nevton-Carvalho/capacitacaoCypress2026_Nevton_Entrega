@@ -33,5 +33,16 @@
         "ano":"2020",
         "quantidade":"2",
         "condicao":"good"
+    },
+    "tituloObrigatorio": {
+        "titulo":"",
+        "autor":"Autor de teste",
+        "ISBN":"9780000002027",
+        "categoria":"Ficção",
+        "ano":"2020",
+        "quantidade":"1"
+    },
+    "disponivelParaEmprestimo": {
+        "titulo":"A biblioteca da meia-noite"
     }
 }
