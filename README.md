@@ -5,19 +5,37 @@ cadastro de livros e empréstimos da aplicação didática Biblioteca QA.
 
 ## Pré-requisitos
 
-- Node.js e dependências instaladas com `npm install`
-- Aplicação servida em `http://127.0.0.1:5500` (por exemplo, usando a extensão
-  Live Server do VS Code na raiz do projeto)
+- Node.js e npm instalados
+- Visual Studio Code com a extensão Live Server (ou outro servidor estático)
 
-## Executar
+## Instalação
 
-Com a aplicação disponível no BaseURL, execute:
+Na raiz do projeto, instale as dependências:
+
+```bash
+npm install
+```
+
+## Configuração
+
+O Cypress está configurado em `cypress.config.js`. O `baseUrl` padrão é
+`http://127.0.0.1:5500`, e a configuração seleciona os testes em
+`cypress/e2e/fluxos/**/*.cy.js`.
+
+Inicie o Live Server na raiz do projeto e confirme que a aplicação abre em
+`http://127.0.0.1:5500/index.html`. Se usar outra porta ou endereço, atualize
+`baseUrl` em `cypress.config.js`.
+
+## Execução
+
+Com a aplicação disponível no `baseUrl`, execute todos os testes em modo
+headless:
 
 ```bash
 npm test
 ```
 
-Para abrir o Cypress interativamente:
+Para abrir o Cypress em modo interativo:
 
 ```bash
 npm run cy:open
