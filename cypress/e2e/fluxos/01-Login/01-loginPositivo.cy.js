@@ -12,7 +12,7 @@ describe('Autenticação', () => {
             loginPage.realizarLogin(valido.email, valido.senha)
         })
 
-        loginPage.validarUsuarioLogado('QA Demonstração')
+        loginPage.validarUsuarioLogado('Administrador')
         cy.get('[data-cy="nav-dashboard"]').should('be.visible')
     })
 

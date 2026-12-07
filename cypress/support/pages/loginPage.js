@@ -3,8 +3,8 @@ class LoginPage {
         campoEmail: '[data-cy="login-email"]',
         campoSenha: '[data-cy="login-password"]',
         botaoEntrar: '[data-cy="login-submit"]',
-        usuarioLogado: '[data-cy="current-user"]',
-        mensagem: '[data-cy="login-message"]',
+        usuarioLogado: '[data-cy="top-user-name"]',
+        mensagem: '[data-cy="login-error"]',
     }
 
     preencherCampoEmail(email) {

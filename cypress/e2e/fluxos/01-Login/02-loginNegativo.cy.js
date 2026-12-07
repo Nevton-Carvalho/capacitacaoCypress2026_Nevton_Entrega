@@ -13,6 +13,6 @@ describe('Autenticação negativa', () => {
         })
 
         loginPage.validarMensagemErro('E-mail ou senha inválidos.')
-        cy.get('[data-cy="current-user"]').should('have.text', 'Visitante')
+        cy.get('#app-screen').should('not.be.visible')
     })
 })

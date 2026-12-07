@@ -1,12 +1,13 @@
-# Automação E2E — Biblioteca QA
+# Testes E2E — StockFlow
 
-Projeto de testes E2E com Cypress e JavaScript para os fluxos de autenticação,
-cadastro de livros e empréstimos da aplicação didática Biblioteca QA.
+Projeto de automação de testes com Cypress para validar as principais
+funcionalidades da aplicação StockFlow: autenticação, cadastro de produtos e
+consulta e ajuste de estoque.
 
 ## Pré-requisitos
 
-- Node.js e npm instalados
-- Visual Studio Code com a extensão Live Server (ou outro servidor estático)
+- Node.js e npm
+- Visual Studio Code com a extensão Live Server, ou outro servidor HTTP estático
 
 ## Instalação
 
@@ -16,20 +17,39 @@ Na raiz do projeto, instale as dependências:
 npm install
 ```
 
-## Configuração
+## Iniciar a aplicação
 
-O Cypress está configurado em `cypress.config.js`. O `baseUrl` padrão é
-`http://127.0.0.1:5500`, e a configuração seleciona os testes em
-`cypress/e2e/fluxos/**/*.cy.js`.
+Abra a pasta do projeto no VS Code e inicie o Live Server na raiz. A aplicação
+deve estar disponível em:
 
-Inicie o Live Server na raiz do projeto e confirme que a aplicação abre em
-`http://127.0.0.1:5500/index.html`. Se usar outra porta ou endereço, atualize
-`baseUrl` em `cypress.config.js`.
+```text
+http://127.0.0.1:5500/stockflow_controle_estoque.html
+```
 
-## Execução
+O Cypress usa `http://127.0.0.1:5500` como `baseUrl`, definido em
+`cypress.config.js`. Se o servidor usar outro endereço ou porta, atualize esse
+valor no arquivo de configuração.
 
-Com a aplicação disponível no `baseUrl`, execute todos os testes em modo
-headless:
+## Acesso de demonstração
+
+- **E-mail:** `admin@stockflow.com`
+- **Senha:** `123456`
+
+## Cenários automatizados
+
+As suítes ficam em `cypress/e2e/fluxos/` e cobrem:
+
+- **Login:** acesso com credenciais válidas e rejeição de credenciais inválidas.
+- **Produtos:** cadastro de produto e rejeição de SKU duplicado.
+- **Estoque:** ajuste de quantidade válido e rejeição de quantidade negativa.
+
+Os testes limpam o `localStorage` antes de abrir a aplicação, para iniciar cada
+cenário com os dados de demonstração. Os dados de teste ficam em
+`cypress/fixtures/`, e os Page Objects em `cypress/support/pages/`.
+
+## Executar os testes
+
+Com a aplicação rodando no `baseUrl`, execute a suíte completa em modo headless:
 
 ```bash
 npm test
@@ -40,8 +60,3 @@ Para abrir o Cypress em modo interativo:
 ```bash
 npm run cy:open
 ```
-
-As suítes ficam em `cypress/e2e/fluxos/`, organizadas na ordem Login, Livros e
-Emprestimos; cada fluxo tem arquivos separados para cenários positivos e
-negativos. Cada teste reinicia o armazenamento local da aplicação; fixtures
-ficam em `cypress/fixtures/` e os Page Objects em `cypress/support/pages/`.

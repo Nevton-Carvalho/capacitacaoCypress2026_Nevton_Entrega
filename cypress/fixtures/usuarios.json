@@ -1,10 +1,10 @@
 {
     "valido":{
-        "email":"qa@biblioteca.com",
-        "senha":"Cypress123!"
+        "email":"admin@stockflow.com",
+        "senha":"123456"
     },
     "invalido": {
-        "email":"qj@biblioteca.com",
-        "senha":"Cypress123"  
+        "email":"invalido@stockflow.com",
+        "senha":"senha-incorreta"
     }
 }

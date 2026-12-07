@@ -1,5 +1,5 @@
 Cypress.Commands.add('visitCleanApp', () => {
-    cy.visit('/index.html', {
+    cy.visit('/stockflow_controle_estoque.html', {
         onBeforeLoad(window) {
             window.localStorage.clear();
         },

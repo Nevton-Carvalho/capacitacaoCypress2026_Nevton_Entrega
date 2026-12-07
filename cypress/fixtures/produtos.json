@@ -1,0 +1,22 @@
+{
+    "cadastroValido": {
+        "nome": "Teclado de teste Cypress",
+        "sku": "TEC-CYP-101",
+        "categoria": "Informática",
+        "fornecedor": "Fornecedor de teste",
+        "quantidade": "8",
+        "minimo": "2",
+        "preco": "129.90",
+        "localizacao": "Corredor de testes"
+    },
+    "skuDuplicado": {
+        "nome": "Produto com SKU repetido",
+        "sku": "NOTE-001",
+        "categoria": "Informática",
+        "fornecedor": "Fornecedor de teste",
+        "quantidade": "3",
+        "minimo": "1",
+        "preco": "50.00",
+        "localizacao": "Corredor de testes"
+    }
+}
