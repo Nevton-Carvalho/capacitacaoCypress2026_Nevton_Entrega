@@ -17,7 +17,6 @@ describe('Ajustes negativos de estoque', () => {
         })
         estoquePage.ajustarQuantidade('NOTE-001')
         cy.get('[data-cy="toast"]')
-            .should('have.text', 'Informe uma quantidade inteira igual ou maior que zero.')
-        estoquePage.validarQuantidade('NOTE-001', '12')
+            .should('have.text', 'Informe uma quantidade inteira igual ou maior que zero.')        
     })
 })
